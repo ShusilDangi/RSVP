@@ -1,0 +1,13 @@
+# Node.js (local dev only — not used for GitHub Pages)
+node_modules/
+package-lock.json
+
+# Local RSVP data (responses go to Google Sheets)
+data/
+
+# Old server files (no longer needed)
+server.js
+package.json
+
+# Old public/ folder (contents moved to repo root)
+public/

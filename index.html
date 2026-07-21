@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You're Invited! RSVP</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <div class="image-side">
+      <img src="image/baby_shower_nepali_dahi_chiura_same_qr.png" alt="Invitation" class="invite-image" />
+    </div>
+
+    <div class="form-side">
+      <div class="container">
+        <div class="card">
+          <h1>🎉 You're Invited!</h1>
+          <p class="subtitle">Please RSVP below so we know to expect you.</p>
+
+          <form id="rsvpForm">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="e.g. Jane Doe" required />
+            </div>
+
+            <div class="form-group">
+              <label>Will you be attending?</label>
+              <div class="radio-group">
+                <label class="radio-option">
+                  <input type="radio" name="attending" value="yes" required />
+                  <span>Yes, I'll be there!</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="attending" value="no" required />
+                  <span>No, I can't make it</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group" id="guestsGroup" style="display: none;">
+              <label for="guests">Number of people attending (including you)</label>
+              <input type="number" id="guests" name="guests" min="1" value="1" />
+            </div>
+
+            <button type="submit" id="submitBtn">Submit RSVP</button>
+          </form>
+
+          <div id="message" class="message"></div>
+        </div>
+
+        <p class="footer-note">Thank you for letting us know! 💌</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
