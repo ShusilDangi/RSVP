@@ -77,7 +77,11 @@ form.addEventListener('submit', async (e) => {
     }
 
     if (attendingValue === 'yes') {
-      showMessage(`Thanks, ${name}! We can't wait to see you (and your ${guests > 1 ? guests + ' guests' : 'guest'}) 🎉`, 'success');
+      const extraGuests = parseInt(guests, 10) - 1;
+      const guestMsg = extraGuests > 0
+        ? ` (and your ${extraGuests === 1 ? '1 guest' : extraGuests + ' guests'})`
+        : '';
+      showMessage(`Thanks, ${name}! We can't wait to see you${guestMsg} 🎉`, 'success');
     } else {
       showMessage(`Thanks for letting us know, ${name}. We'll miss you!`, 'success');
     }
