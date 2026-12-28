@@ -16,7 +16,9 @@ function doPost(e) {
 
     const name      = (data.name      || '').toString().trim();
     const attending = (data.attending === true || data.attending === 'true' || data.attending === 'yes');
-    const guests    = attending ? (parseInt(data.guests, 10) || 1) : 0;
+    const adults    = attending ? (parseInt(data.adults, 10) || 1) : 0;
+    const kids      = attending ? (parseInt(data.kids, 10) || 0) : 0;
+    const guests    = attending ? (parseInt(data.guests, 10) || adults + kids) : 0;
 
     if (!name) {
       return ContentService
@@ -35,11 +37,11 @@ function doPost(e) {
     }
 
     const timestamp = new Date().toISOString();
-    const rowData   = [timestamp, name, attending ? 'Yes' : 'No', guests];
+    const rowData   = [timestamp, name, attending ? 'Yes' : 'No', guests, adults, kids];
 
     if (existingRow > 0) {
       // Update existing entry
-      sheet.getRange(existingRow, 1, 1, 4).setValues([rowData]);
+      sheet.getRange(existingRow, 1, 1, 6).setValues([rowData]);
     } else {
       // Append new entry
       sheet.appendRow(rowData);

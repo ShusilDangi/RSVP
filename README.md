@@ -3,7 +3,7 @@
 A simple RSVP website that collects:
 - Attendee's **name**
 - Whether they will **attend** (yes/no)
-- If yes, **how many people** are coming (including themselves)
+- If yes, **how many adults** (including themselves) and **how many kids** are coming
 
 The site is hosted for free on **GitHub Pages**. Responses are saved to a **Google Sheet** via a **Google Apps Script** web app — no server required.
 
@@ -29,9 +29,11 @@ public/script.js  →  POST  →  Google Apps Script Web App
 2. Name it **RSVP Responses**.
 3. In **Row 1**, add these headers:
 
-| A         | B    | C         | D      |
-|-----------|------|-----------|--------|
-| Timestamp | Name | Attending | Guests |
+| A         | B    | C         | D      | E      | F    |
+|-----------|------|-----------|--------|--------|------|
+| Timestamp | Name | Attending | Guests | Adults | Kids |
+
+`Guests` holds the total (`Adults + Kids`); `Adults` and `Kids` are optional extra columns if you redeploy `Code.gs`.
 
 ### Step 2 — Deploy Google Apps Script
 
@@ -64,7 +66,7 @@ Place your invitation image inside the `public/image/` folder.
 The filename must match what is in `public/index.html`:
 
 ```html
-<img src="image/baby_shower_nepali_dahi_chiura_same_qr.png" ... />
+<img src="image/Pasni.png" ... />
 ```
 
 ### Step 5 — Push to GitHub and enable GitHub Pages
@@ -112,7 +114,9 @@ function doPost(e) {
 
     const name      = (data.name || '').toString().trim();
     const attending = (data.attending === true || data.attending === 'true' || data.attending === 'yes');
-    const guests    = attending ? (parseInt(data.guests, 10) || 1) : 0;
+    const adults    = attending ? (parseInt(data.adults, 10) || 1) : 0;
+    const kids      = attending ? (parseInt(data.kids, 10) || 0) : 0;
+    const guests    = attending ? (parseInt(data.guests, 10) || adults + kids) : 0;
 
     if (!name) {
       return ContentService
@@ -131,10 +135,10 @@ function doPost(e) {
     }
 
     const timestamp = new Date().toISOString();
-    const rowData   = [timestamp, name, attending ? 'Yes' : 'No', guests];
+    const rowData   = [timestamp, name, attending ? 'Yes' : 'No', guests, adults, kids];
 
     if (existingRow > 0) {
-      sheet.getRange(existingRow, 1, 1, 4).setValues([rowData]);
+      sheet.getRange(existingRow, 1, 1, 6).setValues([rowData]);
     } else {
       sheet.appendRow(rowData);
     }

@@ -6,21 +6,24 @@ const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzGRyTPKnlsFrd7
 // -------------------------------------------------------------------------
 
 const form = document.getElementById('rsvpForm');
-const guestsGroup = document.getElementById('guestsGroup');
-const guestsInput = document.getElementById('guests');
+const attendanceDetails = document.getElementById('attendanceDetails');
+const adultsInput = document.getElementById('adults');
+const kidsInput = document.getElementById('kids');
 const messageEl = document.getElementById('message');
 const submitBtn = document.getElementById('submitBtn');
 const attendingRadios = document.querySelectorAll('input[name="attending"]');
 
-// Show/hide the "number of guests" field depending on the attendance choice
+// Show/hide the adult & kid count fields depending on the attendance choice
 attendingRadios.forEach((radio) => {
   radio.addEventListener('change', (e) => {
     if (e.target.value === 'yes') {
-      guestsGroup.style.display = 'block';
-      guestsInput.setAttribute('required', 'required');
+      attendanceDetails.style.display = 'block';
+      adultsInput.setAttribute('required', 'required');
+      kidsInput.setAttribute('required', 'required');
     } else {
-      guestsGroup.style.display = 'none';
-      guestsInput.removeAttribute('required');
+      attendanceDetails.style.display = 'none';
+      adultsInput.removeAttribute('required');
+      kidsInput.removeAttribute('required');
     }
   });
 });
@@ -35,7 +38,6 @@ form.addEventListener('submit', async (e) => {
 
   const name = document.getElementById('name').value.trim();
   const attendingValue = form.querySelector('input[name="attending"]:checked')?.value;
-  const guests = guestsInput.value;
 
   if (!name) {
     showMessage('Please enter your name.', 'error');
@@ -51,8 +53,26 @@ form.addEventListener('submit', async (e) => {
     attending: attendingValue === 'yes',
   };
 
+  let adults = 0;
+  let kids = 0;
+
   if (attendingValue === 'yes') {
-    payload.guests = guests;
+    adults = parseInt(adultsInput.value, 10);
+    kids = parseInt(kidsInput.value, 10);
+
+    if (!Number.isInteger(adults) || adults < 1) {
+      showMessage('Please enter at least 1 adult (including you).', 'error');
+      return;
+    }
+    if (!Number.isInteger(kids) || kids < 0) {
+      showMessage('Please enter a valid number of kids (0 or more).', 'error');
+      return;
+    }
+
+    payload.adults = adults;
+    payload.kids = kids;
+    // Keep total guests for compatibility with the existing Google Sheet column
+    payload.guests = adults + kids;
   }
 
   submitBtn.disabled = true;
@@ -77,17 +97,15 @@ form.addEventListener('submit', async (e) => {
     }
 
     if (attendingValue === 'yes') {
-      const extraGuests = parseInt(guests, 10) - 1;
-      const guestMsg = extraGuests > 0
-        ? ` (and your ${extraGuests === 1 ? '1 guest' : extraGuests + ' guests'})`
-        : '';
-      showMessage(`Thanks, ${name}! We can't wait to see you${guestMsg} 🎉`, 'success');
+      const adultText = `${adults} ${adults === 1 ? 'adult' : 'adults'} (including you)`;
+      const kidText = `${kids} ${kids === 1 ? 'kid' : 'kids'}`;
+      showMessage(`Thanks, ${name}! We've noted ${adultText} and ${kidText}. See you there! 🎉`, 'success');
     } else {
       showMessage(`Thanks for letting us know, ${name}. We'll miss you!`, 'success');
     }
 
     form.reset();
-    guestsGroup.style.display = 'none';
+    attendanceDetails.style.display = 'none';
   } catch (err) {
     showMessage(err.message || 'Failed to submit RSVP. Please try again.', 'error');
   } finally {

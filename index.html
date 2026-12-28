@@ -9,7 +9,7 @@
 <body>
   <div class="page">
     <div class="image-side">
-      <img src="image/baby_shower_nepali_dahi_chiura_same_qr.png" alt="Invitation" class="invite-image" />
+      <img src="image/Pasni.png" alt="Pasni Invitation" class="invite-image" />
     </div>
 
     <div class="form-side">
@@ -38,9 +38,16 @@
               </div>
             </div>
 
-            <div class="form-group" id="guestsGroup" style="display: none;">
-              <label for="guests">Number of people attending (including you)</label>
-              <input type="number" id="guests" name="guests" min="1" value="1" />
+            <div id="attendanceDetails" style="display: none;">
+              <div class="form-group">
+                <label for="adults">Number of adults (including you)</label>
+                <input type="number" id="adults" name="adults" min="1" value="1" />
+              </div>
+
+              <div class="form-group">
+                <label for="kids">Number of kids</label>
+                <input type="number" id="kids" name="kids" min="0" value="0" />
+              </div>
             </div>
 
             <button type="submit" id="submitBtn">Submit RSVP</button>
